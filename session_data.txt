@@ -1,0 +1,13 @@
+current_page:
+twitter.com
+
+back_stack:
+google.com
+youtube.com
+
+forward_stack:
+
+history_queue:
+youtube.com
+google.com
+twitter.com

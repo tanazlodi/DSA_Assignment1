@@ -1,0 +1,85 @@
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args){
+        Scanner scanner = new Scanner(System.in);
+        BrowserNavigation browser = new BrowserNavigation();
+
+        boolean running = true;
+
+        System.out.println("Custom Browser Navigation System");
+
+        while(running){
+            System.out.println("\nChoose an option");
+            System.out.println("1. Visit Website");
+            System.out.println("2. Go Back");
+            System.out.println("3. Go Forward");
+            System.out.println("4. Show Browsing History");
+            System.out.println("5. Clear Browsing History");
+            System.out.println("6. Close Browser (Save Session)");
+            System.out.println("7. Restore Last Session");
+            System.out.println("8. Exit");
+
+            System.out.print("Enter choice: ");
+            int choice;
+
+            if(!scanner.hasNextInt()){
+                System.out.println("Invalid input. Enter a number.");
+                scanner.nextLine();
+                continue;
+            }
+
+            choice = scanner.nextInt();
+            scanner.nextLine();
+
+            try{
+                switch(choice){
+                    case 1:
+                        System.out.print("Enter URL:");
+                        String url = scanner.nextLine();
+                        System.out.println(browser.visitWebsite(url));
+                        break;
+
+                    case 2:
+                        System.out.println(browser.goBack());
+                        break;
+
+                    case 3:
+                        System.out.println(browser.goForward());
+                        break;
+
+                    case 4:
+                        System.out.println("Browsing History:");
+                        System.out.println(browser.showHistory());
+                        break;
+
+                    case 5:
+                        System.out.println(browser.clearHistory());
+                        break;
+
+                    case 6:
+                        System.out.println(browser.closeBrowser());
+                        break;
+
+                    case 7:
+                        System.out.println(browser.restoreLastSession());
+                        break;
+
+                    case 8:
+                        System.out.println("Exiting program ");
+                        running = false;
+                        break;
+
+                    default:
+                        System.out.println("Invalid. Try again");
+
+                }
+            }catch(EmptyStackException e){
+                System.out.println("No page available in that direction");
+            }
+        }
+
+        scanner.close();
+    }
+}
